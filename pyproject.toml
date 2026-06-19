@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kominfo"
+version = "1.0.0"
+description = "项目 KoMiX 的 ComicInfo 异步处理模块"
+authors = [
+  {name = "kongolou", email = "kongolou@163.com"}
+]
+maintainers = [
+  {name = "kongolou", email = "kongolou@163.com"}
+]
+license = "MIT"
+readme = "README.md"
+keywords = ["ComicInfo", "Comic", "ACGN"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Development Status :: 5 - Production/Stable",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "aiofiles>=25.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.0",
+    "pytest-asyncio>=1.4.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kominfo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+pythonpath = [".", "src"]
+markers = [
+    "asyncio: mark a test as an async test.",
+]
